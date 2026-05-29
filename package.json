@@ -1,0 +1,50 @@
+{
+  "name": "pomodoro-petal",
+  "version": "1.0.0",
+  "description": "A cute desktop Pomodoro timer.",
+  "main": "src/main.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yahyaegz/pomodoro_petal.git"
+  },
+  "homepage": "https://github.com/yahyaegz/pomodoro_petal#readme",
+  "bugs": {
+    "url": "https://github.com/yahyaegz/pomodoro_petal/issues"
+  },
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "package": "electron-builder --win dir",
+    "portable": "electron-builder --win portable",
+    "dist": "electron-builder"
+  },
+  "keywords": [
+    "pomodoro",
+    "timer",
+    "electron",
+    "desktop"
+  ],
+  "author": "",
+  "license": "MIT",
+  "build": {
+    "appId": "com.codex.pomodoropetal",
+    "productName": "Pomodoro Petal",
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "icon": "assets/icon.ico",
+    "win": {
+      "target": [
+        "portable"
+      ]
+    }
+  },
+  "devDependencies": {
+    "electron": "^42.3.0",
+    "electron-builder": "^26.8.1"
+  }
+}

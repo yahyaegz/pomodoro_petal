@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pomodoro Petal</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell" data-mode="focus" data-stage="seed">
+      <header class="titlebar">
+        <div>
+          <p class="eyebrow">Pomodoro Petal</p>
+          <h1>Grow a smarter focus garden.</h1>
+        </div>
+        <div class="day-chip" aria-label="Daily goal progress">
+          <span id="gardenStage">Seed</span>
+          <strong id="goalFraction">0/6</strong>
+        </div>
+      </header>
+
+      <section class="timer-card" aria-labelledby="timer-label">
+        <div class="garden-scene" aria-hidden="true">
+          <div class="garden-bed">
+            <span class="sprout stem-left"></span>
+            <span class="sprout stem-mid"></span>
+            <span class="sprout stem-right"></span>
+            <span class="bloom bloom-one"></span>
+            <span class="bloom bloom-two"></span>
+            <span class="bloom bloom-three"></span>
+            <div class="mascot" id="mascot">
+              <span class="leaf leaf-one"></span>
+              <span class="leaf leaf-two"></span>
+              <span class="shine"></span>
+              <span class="eye eye-left"></span>
+              <span class="eye eye-right"></span>
+              <span class="blush blush-left"></span>
+              <span class="blush blush-right"></span>
+              <span class="smile"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mode-tabs" role="tablist" aria-label="Timer modes">
+          <button class="mode-tab is-active" type="button" data-mode-button="focus" role="tab" aria-selected="true">
+            Focus
+          </button>
+          <button class="mode-tab" type="button" data-mode-button="short" role="tab" aria-selected="false">
+            Short
+          </button>
+          <button class="mode-tab" type="button" data-mode-button="long" role="tab" aria-selected="false">
+            Long
+          </button>
+        </div>
+
+        <ol class="session-flow" id="sessionFlow" aria-label="Current round">
+          <li><span></span></li>
+          <li><span></span></li>
+          <li><span></span></li>
+          <li><span></span></li>
+        </ol>
+
+        <div class="progress-wrap" id="timer-label" aria-live="polite">
+          <div class="progress-ring" id="progressRing">
+            <div class="timer-face">
+              <span class="timer-mode" id="modeLabel">Focus</span>
+              <strong class="timer-time" id="timeDisplay">25:00</strong>
+              <span class="timer-note" id="statusText">Ready when you are.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="task-composer">
+          <label class="sr-only" for="taskInput">Focus task</label>
+          <input id="taskInput" type="text" maxlength="54" placeholder="Focus task" autocomplete="off" />
+          <button class="icon-button add-task-button" type="button" id="addTaskButton" aria-label="Add task" title="Add task">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 5v14" />
+              <path d="M5 12h14" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="control-row" aria-label="Timer controls">
+          <button class="icon-button secondary" type="button" id="resetButton" aria-label="Reset timer" title="Reset">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7" />
+              <path d="M3 3v6h6" />
+            </svg>
+          </button>
+          <button class="start-button" type="button" id="startButton">
+            <svg viewBox="0 0 24 24" aria-hidden="true" id="startIcon">
+              <path d="M6 4.5v15l13-7.5-13-7.5Z" />
+            </svg>
+            <span id="startLabel">Start</span>
+          </button>
+          <button class="icon-button secondary" type="button" id="skipButton" aria-label="Skip session" title="Skip">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m6 5 8 7-8 7V5Z" />
+              <path d="M18 5v14" />
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <section class="panel-grid" aria-label="Progress, tasks, and settings">
+        <article class="mini-panel today-panel">
+          <div class="panel-heading">
+            <h2>Today</h2>
+            <span class="pill" id="roundLabel">Round 1</span>
+          </div>
+          <div class="stat-grid">
+            <div>
+              <span class="stat-number" id="focusCount">0</span>
+              <span class="stat-label">focuses</span>
+            </div>
+            <div>
+              <span class="stat-number" id="totalMinutes">0</span>
+              <span class="stat-label">minutes</span>
+            </div>
+          </div>
+          <div class="goal-meter" aria-hidden="true">
+            <span id="goalBar"></span>
+          </div>
+          <div class="goal-row">
+            <label>
+              <span>Daily goal</span>
+              <input id="goalInput" type="number" min="1" max="24" step="1" value="6" />
+            </label>
+            <button class="tiny-button" type="button" id="resetDayButton">Reset day</button>
+          </div>
+        </article>
+
+        <article class="mini-panel tasks-panel">
+          <div class="panel-heading">
+            <h2>Tasks</h2>
+            <button class="tiny-button quiet" type="button" id="clearDoneButton">Clear done</button>
+          </div>
+          <ul class="task-list" id="taskList"></ul>
+          <p class="empty-text" id="emptyTaskText">A clear focus is waiting.</p>
+        </article>
+
+        <article class="mini-panel settings-panel">
+          <div class="panel-heading">
+            <h2>Timer</h2>
+            <button class="tiny-button" type="button" id="restoreButton">Default</button>
+          </div>
+
+          <div class="preset-row" aria-label="Timer presets">
+            <button type="button" data-preset="classic">25/5</button>
+            <button type="button" data-preset="deep">50/10</button>
+            <button type="button" data-preset="sprint">15/3</button>
+          </div>
+
+          <div class="setting-list">
+            <label>
+              <span>Focus</span>
+              <input id="focusInput" type="number" min="1" max="120" step="1" value="25" />
+            </label>
+            <label>
+              <span>Short</span>
+              <input id="shortInput" type="number" min="1" max="60" step="1" value="5" />
+            </label>
+            <label>
+              <span>Long</span>
+              <input id="longInput" type="number" min="1" max="90" step="1" value="15" />
+            </label>
+          </div>
+
+          <div class="toggle-stack">
+            <label class="toggle-row">
+              <span>Auto-next</span>
+              <input id="autoStartToggle" type="checkbox" />
+            </label>
+            <label class="toggle-row">
+              <span>Soft chime</span>
+              <input id="chimeToggle" type="checkbox" checked />
+            </label>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <script src="./renderer.js"></script>
+  </body>
+</html>
